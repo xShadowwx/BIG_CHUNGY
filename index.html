@@ -13,8 +13,8 @@
 <section id="room" class="panel" hidden><div class="row" style="justify-content:space-between"><div><h2 style="margin:0">The chat</h2><div id="who" class="muted"></div></div><span class="muted">Live messages</span></div><div id="messages" class="chat" aria-live="polite"></div><form id="sendForm" class="composer"><input id="message" class="field" maxlength="4000" placeholder="Write a message…" autocomplete="off" required><button id="send">Send</button></form><div class="row" style="margin-top:12px"><input id="upload" type="file" style="flex:1"><button id="uploadBtn" class="secondary" type="button">Upload file</button></div><div id="fileList" class="files"></div><div id="status" class="status"></div></section>
 </main>
 <script>
-const SUPABASE_URL = "YOUR_SUPABASE_PROJECT_URL";
-const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_OR_PUBLISHABLE_KEY";
+const SUPABASE_URL = "https://jbbmvhmqqhgdwgdwdsyw.supabase.co";
+const SUPABASE_ANON_KEY = "sb_publishable_cY_QuJBexaOTIK-7whPlYg_smbw94uQ";
 const configured = !SUPABASE_URL.startsWith("YOUR_") && !SUPABASE_ANON_KEY.startsWith("YOUR_");
 const $ = id => document.getElementById(id);
 let client, user, channel;
