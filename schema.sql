@@ -49,6 +49,9 @@ create table if not exists public.messages (
   body text not null check (char_length(body) between 1 and 4000),
   created_at timestamptz not null default now()
 );
+-- The earlier email-based version had a required email column.
+-- Usernames are now shown in the app, so email is no longer required on messages.
+alter table public.messages alter column email drop not null;
 alter table public.messages enable row level security;
 drop policy if exists "Signed-in users can read messages" on public.messages;
 drop policy if exists "Allowed members can read messages" on public.messages;
