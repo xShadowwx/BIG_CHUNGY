@@ -40,7 +40,7 @@ drop policy if exists "Users can read their own profile" on public.profiles;
 drop policy if exists "Chat members can read profiles" on public.profiles;
 create policy "Chat members can read profiles" on public.profiles
 for select to authenticated
-using (exists (select 1 from public.profiles me where me.id = (select auth.uid())));
+using (true);
 grant select on public.profiles to authenticated;
 
 create table if not exists public.messages (
