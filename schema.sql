@@ -81,5 +81,5 @@ with check (bucket_id = 'chat-files' and exists (select 1 from public.profiles p
 
 -- Add your two approved usernames here, in lowercase:
 insert into public.allowed_usernames (username)
-values ('your_username'), ('friends_username')
+values ('xerzn'), ('big_chungy')
 on conflict (username) do nothing;
