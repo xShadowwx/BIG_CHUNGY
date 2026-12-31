@@ -11,10 +11,14 @@ A simple private two-person chat starter with Supabase authentication, live mess
 ## 2. Deploy
 This is a static website. Enable GitHub Pages for this repository: **Settings → Pages → Deploy from a branch → main → /(root) → Save**. After the workflow finishes, the site will be at https://xshadowwx.github.io/BIG_CHUNGY/.
 
-## 3. Accounts and privacy
-Create accounts for only the two people who should use the chat. The SQL policies restrict access to signed-in accounts, but they do not restrict sign-ups to a specific email pair. For a genuinely closed two-person room, turn off public sign-ups after both accounts exist, and invite/create the second account through Supabase's user-management controls. Do not share the GitHub repository publicly if you want its source private.
+## 3. Allow only your two accounts
+1. Create both accounts using the website's **Create account** button.
+2. In Supabase SQL Editor, run this command after replacing both example addresses with the exact account emails:
+   `insert into public.chat_members (email) values ('you@example.com'), ('friend@example.com');`
+3. Only those two listed email addresses can read messages or access uploaded files. You can then disable public sign-ups in Supabase Authentication settings.
+4. Keep the GitHub repository private if you want the source code private.
 
 ## Notes
 - Messages and files are stored in Supabase, so they remain available across devices and after closing the browser.
-- The file bucket is private. This starter lists files and uses a public URL only in the UI; for a private bucket, downloads should use signed URLs. Replace the file-list link generation with `createSignedUrl(name, 3600)` before relying on file privacy. The upload policy permits signed-in users to upload.
+- The file bucket is private, and the website creates temporary signed download links. Only the two emails listed in `chat_members` can read or upload files.
 - Keep uploads under 20 MB. Do not upload sensitive documents.
